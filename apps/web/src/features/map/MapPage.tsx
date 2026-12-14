@@ -1,26 +1,42 @@
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
+
 export default function MapPage() {
   return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-          /map
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+    <section className="space-y-5">
+      <RetroCard
+        variant="success"
+        badge={
+          <>
+            <span className="font-pixel cq-badge-open px-2 py-0.5 text-[9px]">/map • ONLINE</span>
+            <span className="font-pixel cq-badge-xp px-2 py-0.5 text-[9px]">+30 XP PER PIN</span>
+          </>
+        }
+      >
+        <h2 className="font-pixel text-base leading-relaxed text-[var(--cq-text)] sm:text-xl">
           Interactive Campus Map
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-[var(--cq-text-muted)]">
           Pin-drop navigation for IIIT Allahabad hostels, gates, ATMs, and Jhalwa spots.
         </p>
-      </div>
+      </RetroCard>
 
-      <div className="flex min-h-48 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-        <div>
-          <p className="text-sm font-semibold text-slate-700">Map Canvas Ready</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Week 2 map pins, walking routes, and layer filters will mount here.
+      <RetroCard title="MAP VIEWPORT" className="bg-[var(--cq-surface-alt)]" elevated={false}>
+        <div className="flex min-h-48 flex-col items-center justify-center border-2 border-dashed border-[var(--cq-border-subtle)] bg-[var(--cq-surface)] p-5 text-center">
+          <p className="font-pixel text-xs text-[var(--cq-text)]">Map Canvas Ready</p>
+          <p className="mt-2 max-w-md text-xs text-[var(--cq-text-muted)]">
+            Week 2 Leaflet pins, walking routes, and live IST open/closed filters will mount here.
           </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <RetroButton variant="success" size="sm">
+              Open Now
+            </RetroButton>
+            <RetroButton variant="default" size="sm">
+              Under Rs. 150
+            </RetroButton>
+          </div>
         </div>
-      </div>
+      </RetroCard>
     </section>
   );
 }

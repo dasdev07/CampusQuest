@@ -1,5 +1,6 @@
 export type TabId = 'explore' | 'map' | 'eats' | 'profile' | 'admin';
 export type UserRole = 'student' | 'moderator';
+export type ThemeMode = 'day' | 'night';
 
 export interface NavItem {
   id: TabId;
@@ -20,12 +21,14 @@ interface NavbarProps {
   appName: string;
   activeTab: TabId;
   role: UserRole;
+  theme?: ThemeMode;
   onNavigate: (path: `/${TabId}`) => void;
   onRoleChange: (role: UserRole) => void;
+  onThemeToggle?: () => void;
 }
 
 function TabIcon({ id }: { id: TabId }) {
-  const cls = 'h-5 w-5 shrink-0';
+  const cls = 'h-4 w-4 shrink-0';
   switch (id) {
     case 'explore':
       return (
@@ -33,7 +36,7 @@ function TabIcon({ id }: { id: TabId }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           className={cls}
           aria-hidden="true"
         >
@@ -47,7 +50,7 @@ function TabIcon({ id }: { id: TabId }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           className={cls}
           aria-hidden="true"
         >
@@ -61,7 +64,7 @@ function TabIcon({ id }: { id: TabId }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           className={cls}
           aria-hidden="true"
         >
@@ -77,7 +80,7 @@ function TabIcon({ id }: { id: TabId }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           className={cls}
           aria-hidden="true"
         >
@@ -91,7 +94,7 @@ function TabIcon({ id }: { id: TabId }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="2.2"
           className={cls}
           aria-hidden="true"
         >
@@ -106,32 +109,32 @@ export default function Navbar({
   appName,
   activeTab,
   role,
+  theme = 'day',
   onNavigate,
   onRoleChange,
+  onThemeToggle,
 }: NavbarProps) {
   const visibleItems = NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator');
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b-[3px] border-[var(--cq-border)] bg-[var(--cq-surface)]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-3 sm:px-6">
           <a
             href="/explore"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/explore');
             }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
+            className="flex min-w-0 items-center gap-2 text-[var(--cq-text)] no-underline hover:no-underline"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+            <span className="cq-pixel-box-sm font-pixel flex h-7 w-7 shrink-0 items-center justify-center bg-[var(--cq-gold-xp)] text-[9px] text-[#1b1926] sm:h-8 sm:w-8 sm:text-[10px]">
               CQ
             </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
-              {appName}
-            </h1>
+            <h1 className="font-pixel truncate text-[9px] leading-snug sm:text-xs">{appName}</h1>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1.5 md:flex">
             {visibleItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
@@ -143,10 +146,10 @@ export default function Navbar({
                     e.preventDefault();
                     onNavigate(item.path);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`font-pixel inline-flex items-center gap-1.5 border-2 px-2.5 py-1.5 text-[10px] no-underline transition-colors hover:no-underline ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'cq-pixel-box-sm border-[var(--cq-border)] bg-[var(--cq-primary)] text-[var(--cq-primary-fg)]'
+                      : 'border-transparent text-[var(--cq-text-muted)] hover:border-[var(--cq-border-subtle)] hover:bg-[var(--cq-surface-alt)] hover:text-[var(--cq-text)]'
                   }`}
                 >
                   <TabIcon id={item.id} />
@@ -156,40 +159,55 @@ export default function Navbar({
             })}
           </nav>
 
-          <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
-            role="group"
-            aria-label="Active role preview"
-          >
-            <button
-              type="button"
-              onClick={() => onRoleChange('student')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'student'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
+          <div className="flex shrink-0 items-center gap-1.5">
+            {onThemeToggle ? (
+              <button
+                type="button"
+                onClick={onThemeToggle}
+                aria-label={`Switch to ${theme === 'day' ? 'night' : 'day'} theme`}
+                title={`Current theme: ${theme === 'day' ? 'Day' : 'Night'}`}
+                className="cq-pixel-box-sm font-pixel inline-flex shrink-0 items-center gap-1 whitespace-nowrap bg-[var(--cq-surface-alt)] px-1.5 py-1 text-[8px] text-[var(--cq-text)] transition-colors hover:bg-[var(--cq-gold-bg)] hover:text-[var(--cq-gold-fg)] sm:px-2 sm:text-[9px]"
+              >
+                <span aria-hidden="true">{theme === 'day' ? '☀' : '☾'}</span>
+                <span>{theme === 'day' ? 'Day' : 'Night'}</span>
+              </button>
+            ) : null}
+
+            <div
+              className="cq-pixel-box-sm flex shrink-0 items-center bg-[var(--cq-surface-alt)] p-0.5"
+              role="group"
+              aria-label="Active role preview"
             >
-              Student
-            </button>
-            <button
-              type="button"
-              onClick={() => onRoleChange('moderator')}
-              className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                role === 'moderator'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Mod
-            </button>
+              <button
+                type="button"
+                onClick={() => onRoleChange('student')}
+                className={`font-pixel px-1.5 py-1 text-[8px] transition-colors sm:px-2 sm:text-[9px] ${
+                  role === 'student'
+                    ? 'bg-[var(--cq-surface)] text-[var(--cq-text)]'
+                    : 'text-[var(--cq-text-muted)] hover:text-[var(--cq-text)]'
+                }`}
+              >
+                Student
+              </button>
+              <button
+                type="button"
+                onClick={() => onRoleChange('moderator')}
+                className={`font-pixel px-1.5 py-1 text-[8px] transition-colors sm:px-2 sm:text-[9px] ${
+                  role === 'moderator'
+                    ? 'bg-[var(--cq-primary)] text-[var(--cq-primary-fg)]'
+                    : 'text-[var(--cq-text-muted)] hover:text-[var(--cq-text)]'
+                }`}
+              >
+                Mod
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-[3px] border-[var(--cq-border)] bg-[var(--cq-surface)] md:hidden"
       >
         <div
           className={`mx-auto grid max-w-md ${
@@ -207,12 +225,14 @@ export default function Navbar({
                   e.preventDefault();
                   onNavigate(item.path);
                 }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'
+                className={`font-pixel flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-[8px] no-underline transition-colors hover:no-underline ${
+                  isActive
+                    ? 'bg-[var(--cq-primary-soft)] text-[var(--cq-primary)]'
+                    : 'text-[var(--cq-text-muted)] hover:text-[var(--cq-text)]'
                 }`}
               >
                 <TabIcon id={item.id} />
-                <span className="truncate">{item.label}</span>
+                <span className="max-w-full truncate">{item.label}</span>
               </a>
             );
           })}

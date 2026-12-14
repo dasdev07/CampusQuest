@@ -1,6 +1,6 @@
 import { APP_NAME } from '@campusquest/shared';
 import { useEffect, useState } from 'react';
-import Navbar, { type TabId, type UserRole } from './components/Navbar';
+import Navbar, { type TabId, type ThemeMode, type UserRole } from './components/Navbar';
 import AdminPage from './features/admin/AdminPage';
 import EatsPage from './features/eats/EatsPage';
 import ExplorePage from './features/explore/ExplorePage';
@@ -10,6 +10,7 @@ import ProfilePage from './features/profile/ProfilePage';
 interface AppProps {
   initialPath?: string;
   initialRole?: UserRole;
+  initialTheme?: ThemeMode;
 }
 
 const VALID_TABS: ReadonlySet<string> = new Set<TabId>([
@@ -41,9 +42,36 @@ function getBrowserPath(fallback?: string): string {
   return '/explore';
 }
 
-export default function App({ initialPath, initialRole = 'student' }: AppProps) {
+function getInitialTheme(fallback?: ThemeMode): ThemeMode {
+  if (fallback !== undefined) {
+    return fallback;
+  }
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'night' || attr === 'day') {
+      return attr;
+    }
+  }
+  return 'day';
+}
+
+export default function App({ initialPath, initialRole = 'student', initialTheme }: AppProps) {
   const [role, setRole] = useState<UserRole>(initialRole);
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme(initialTheme));
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    try {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('cq-theme', theme);
+      }
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -81,32 +109,41 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     }
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'day' ? 'night' : 'day'));
+  };
+
   const renderPage = () => {
     switch (activeTab) {
       case 'explore':
-        return <ExplorePage />;
+        return <ExplorePage onNavigate={navigate} />;
       case 'map':
         return <MapPage />;
       case 'eats':
         return <EatsPage />;
       case 'profile':
-        return <ProfilePage role={role} />;
+        return <ProfilePage role={role} theme={theme} onThemeToggle={toggleTheme} />;
       case 'admin':
         return <AdminPage />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div
+      data-theme={theme}
+      className="min-h-screen bg-[var(--cq-bg)] text-[var(--cq-text)] transition-colors"
+    >
       <Navbar
         appName={APP_NAME}
         activeTab={activeTab}
         role={role}
+        theme={theme}
         onNavigate={navigate}
         onRoleChange={handleRoleChange}
+        onThemeToggle={toggleTheme}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="mx-auto max-w-5xl px-3 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
     </div>
   );
 }

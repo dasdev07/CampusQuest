@@ -1,28 +1,69 @@
-export default function ExplorePage() {
+import type { TabId } from '../../components/Navbar';
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
+
+interface ExplorePageProps {
+  onNavigate?: (path: `/${TabId}`) => void;
+}
+
+export default function ExplorePage({ onNavigate }: ExplorePageProps) {
   return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-          /explore
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+    <section className="space-y-5">
+      <RetroCard
+        variant="primary"
+        badge={
+          <>
+            <span className="font-pixel cq-pixel-box-sm bg-[var(--cq-primary-soft)] px-2 py-0.5 text-[9px] text-[var(--cq-primary)]">
+              /explore
+            </span>
+            <span className="font-pixel cq-badge-xp px-2 py-0.5 text-[9px]">+150 XP SEASON 1</span>
+            <span className="font-pixel cq-badge-open px-2 py-0.5 text-[9px]">CAMPUS LIVE</span>
+          </>
+        }
+      >
+        <h2 className="font-pixel text-base leading-relaxed text-[var(--cq-text)] sm:text-xl">
           Explore Jhalwa &amp; IIITA
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Discover campus quests, hidden study corners, and verified local guides.
+        <p className="mt-2 max-w-2xl text-sm text-[var(--cq-text-muted)]">
+          Discover campus quests, hidden study corners, and verified local guides across IIIT
+          Allahabad and Jhalwa.
         </p>
-      </div>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <RetroButton variant="primary" size="sm" onClick={() => onNavigate?.('/map')}>
+            Open Campus Map
+          </RetroButton>
+          <RetroButton variant="warning" size="sm" onClick={() => onNavigate?.('/eats')}>
+            Browse 3 AM Eats
+          </RetroButton>
+        </div>
+      </RetroCard>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
-          { title: 'Campus Landmarks', desc: 'CC3, Library, SAC, and academic blocks.' },
-          { title: 'Active Quests', desc: 'Weekly scavenger challenges for freshers & seniors.' },
-          { title: 'Student Tips', desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.' },
+          {
+            title: 'Campus Landmarks',
+            xp: '+25 XP',
+            desc: 'CC3, Library, SAC, and academic blocks mapped in 8-bit.',
+          },
+          {
+            title: 'Active Quests',
+            xp: '+50 XP',
+            desc: 'Weekly scavenger challenges for freshers & seniors.',
+          },
+          {
+            title: 'Student Tips',
+            xp: '+15 XP',
+            desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.',
+          },
         ].map((card) => (
-          <article key={card.title} className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="text-sm font-semibold text-slate-900">{card.title}</h3>
-            <p className="mt-1 text-xs text-slate-600">{card.desc}</p>
-          </article>
+          <RetroCard
+            key={card.title}
+            as="article"
+            badge={<span className="font-pixel cq-badge-xp px-2 py-0.5 text-[9px]">{card.xp}</span>}
+          >
+            <h3 className="font-pixel text-xs leading-snug text-[var(--cq-text)]">{card.title}</h3>
+            <p className="mt-2 text-xs text-[var(--cq-text-muted)]">{card.desc}</p>
+          </RetroCard>
         ))}
       </div>
     </section>

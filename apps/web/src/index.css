@@ -1,1 +1,3 @@
+@import 'nes.css/css/nes.min.css';
 @import 'tailwindcss';
+@import './styles/theme.css';

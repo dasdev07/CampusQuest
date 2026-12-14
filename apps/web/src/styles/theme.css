@@ -1,0 +1,193 @@
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-cq-bg: var(--cq-bg);
+  --color-cq-surface: var(--cq-surface);
+  --color-cq-surface-alt: var(--cq-surface-alt);
+  --color-cq-text: var(--cq-text);
+  --color-cq-muted: var(--cq-text-muted);
+  --color-cq-border: var(--cq-border);
+  --color-cq-primary: var(--cq-primary);
+  --color-cq-open: var(--cq-open-green);
+  --color-cq-closed: var(--cq-closed-red);
+  --color-cq-gold: var(--cq-gold-xp);
+}
+
+:root,
+[data-theme='day'] {
+  color-scheme: light;
+  --cq-bg: #f5efe0;
+  --cq-surface: #fffdf7;
+  --cq-surface-alt: #eae1cb;
+  --cq-text: #1b1926;
+  --cq-text-muted: #555066;
+  --cq-border: #1b1926;
+  --cq-border-subtle: #c9bfa7;
+  --cq-shadow: #1b1926;
+
+  --cq-primary: #3454d1;
+  --cq-primary-hover: #2541b2;
+  --cq-primary-fg: #ffffff;
+  --cq-primary-soft: #e3e9ff;
+
+  --cq-open-green: #198754;
+  --cq-open-bg: #dcfce7;
+  --cq-open-fg: #14532d;
+
+  --cq-closed-red: #dc3545;
+  --cq-closed-bg: #fee2e2;
+  --cq-closed-fg: #7f1d1d;
+
+  --cq-gold-xp: #eab308;
+  --cq-gold-bg: #fef3c7;
+  --cq-gold-fg: #78350f;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+  --cq-bg: #111422;
+  --cq-surface: #1b2036;
+  --cq-surface-alt: #252c49;
+  --cq-text: #f3f5fc;
+  --cq-text-muted: #a6b0cf;
+  --cq-border: #7f8ec4;
+  --cq-border-subtle: #353e63;
+  --cq-shadow: #070912;
+
+  --cq-primary: #5c7cfa;
+  --cq-primary-hover: #748ffc;
+  --cq-primary-fg: #0b0e1a;
+  --cq-primary-soft: #232d54;
+
+  --cq-open-green: #38d982;
+  --cq-open-bg: #123827;
+  --cq-open-fg: #8ce99a;
+
+  --cq-closed-red: #ff6b6b;
+  --cq-closed-bg: #3d1822;
+  --cq-closed-fg: #ffa8a8;
+
+  --cq-gold-xp: #fcc419;
+  --cq-gold-bg: #3b2e10;
+  --cq-gold-fg: #ffe066;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--cq-bg);
+  color: var(--cq-text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+p,
+span,
+li,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.cq-pixel-box {
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  border: 3px solid var(--cq-border);
+  box-shadow: 4px 4px 0 var(--cq-shadow);
+}
+
+.cq-pixel-box-sm {
+  border: 2px solid var(--cq-border);
+  box-shadow: 2px 2px 0 var(--cq-shadow);
+}
+
+.nes-container.cq-nes-card {
+  margin: 0;
+  padding: 0.95rem 1rem;
+  border-width: 3px;
+  border-color: var(--cq-border);
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  box-shadow: 4px 4px 0 var(--cq-shadow);
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .nes-container.cq-nes-card {
+    padding: 1.25rem 1.35rem;
+  }
+}
+
+.nes-container.cq-nes-card.with-title > .title {
+  display: inline-block;
+  margin: -1.65rem 0 0.75rem 0;
+  padding: 0.15rem 0.5rem;
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .nes-container.cq-nes-card.with-title > .title {
+    margin: -1.95rem 0 0.85rem 0;
+    font-size: 0.75rem;
+  }
+}
+
+.nes-btn.cq-nes-btn {
+  margin: 0;
+  font-family: var(--font-pixel);
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  transition: transform 80ms ease;
+}
+
+.nes-btn.cq-nes-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+.cq-badge-open {
+  background-color: var(--cq-open-bg);
+  color: var(--cq-open-fg);
+  border: 2px solid var(--cq-open-green);
+}
+
+.cq-badge-closed {
+  background-color: var(--cq-closed-bg);
+  color: var(--cq-closed-fg);
+  border: 2px solid var(--cq-closed-red);
+}
+
+.cq-badge-xp {
+  background-color: var(--cq-gold-bg);
+  color: var(--cq-gold-fg);
+  border: 2px solid var(--cq-gold-xp);
+}
